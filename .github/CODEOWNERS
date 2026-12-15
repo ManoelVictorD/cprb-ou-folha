@@ -1,0 +1,6 @@
+# CODEOWNERS — workflows e configuração de agente/IDE (baseline A34/A70).
+/.github/workflows/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
