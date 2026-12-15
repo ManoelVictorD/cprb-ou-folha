@@ -1,0 +1,86 @@
+/* CPRB ou Folha 2027 — identidade própria: livro-caixa noturno.
+   Fundo marrom-preto de papel velho à noite, verde-livro (CPRB)
+   contra coral de carimbo (folha integral), títulos em serifada
+   de livro contábil e números em mono de calculadora. Nenhuma
+   paleta de outro projeto, nada de dashboard genérico. */
+:root{--fundo:#171310;--painel:#221b15;--painel2:#2b2119;--linha:#3d2f22;--texto:#f3ead9;--muted:#c2b096;--cprb:#4ade80;--cprb-escuro:#14532d;--folha:#ff7a59;--folha-escuro:#5c2417;--papel:#e8c872;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 500px at 8% -80px,rgba(74,222,128,.14),transparent 60%),radial-gradient(1000px 540px at 95% -60px,rgba(255,122,89,.16),transparent 60%),var(--fundo);color:var(--texto);font-family:var(--sans);line-height:1.55}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:12px;background:var(--papel);color:#171310;padding:8px 14px;border-radius:8px;z-index:9}
+.hero{border-bottom:3px double var(--linha);background:linear-gradient(90deg,rgba(74,222,128,.10),transparent 45%,rgba(255,122,89,.12))}
+.hero-interno,.secao,.rodape{max-width:1180px;margin:0 auto;padding:28px 20px}
+.edicao{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.6rem);margin:.1em 0;letter-spacing:-.01em}
+h1 .titulo-ou{color:var(--papel);font-style:italic}
+h1 .titulo-ano{color:var(--folha)}
+.subtitulo{font-size:1.12rem;max-width:66ch;color:#e6d9c3}
+.prazo{display:inline-block;border:1px solid var(--folha);background:rgba(255,122,89,.12);border-radius:999px;padding:8px 16px;font-family:var(--mono);font-weight:700}
+.aviso-exemplo{border:1px dashed var(--papel);background:rgba(232,200,114,.10);border-radius:12px;padding:12px 16px;font-weight:600}
+.sumario{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sumario a{color:var(--texto);text-decoration:none;border:1px solid var(--linha);background:var(--painel);padding:7px 14px;border-radius:999px}
+.sumario a:hover{border-color:var(--papel)}
+.secao{border-bottom:1px solid var(--linha)}
+h2{font-family:var(--serif);font-size:1.75rem;margin:.2em 0 .4em}h3{font-family:var(--serif);margin:1.2em 0 .4em}
+.lede{color:#e0d2b8;max-width:80ch}.nota,.fonte{color:var(--muted);font-size:.88rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.kpi{background:linear-gradient(160deg,var(--painel2),var(--painel));border:1px solid var(--linha);border-radius:16px;padding:16px}
+.kpi-cprb{border-top:4px solid var(--cprb)}.kpi-folha{border-top:4px solid var(--folha)}.kpi-economia{border-top:4px solid var(--papel)}
+.kpi-valor{font-family:var(--mono);font-size:1.5rem;font-weight:700;margin:0}
+.kpi-rotulo{margin:.35em 0;color:#e0d2b8}
+.kpi a{color:var(--papel)}
+.painel-controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.controle{background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.controle-destaque{border-color:var(--papel)}
+.controle label{font-size:.9rem;color:var(--muted);font-weight:700}
+.controle-check label{display:flex;gap:10px;align-items:flex-start;color:var(--texto);font-size:1rem;cursor:pointer}
+input[type=number],input[type=file]{background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;font-family:var(--mono);width:100%}
+input[type=range]{width:100%;accent-color:var(--papel)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--cprb)}
+.exemplos{display:flex;flex-wrap:wrap;gap:8px}
+.exemplos button{background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-family:var(--mono);cursor:pointer}
+.exemplos button:hover,.exemplos button.ativo{border-color:var(--cprb);color:var(--cprb)}
+.problemas{color:var(--folha);font-weight:700;min-height:1.2em}
+.veredito{border:2px solid var(--papel);background:rgba(232,200,114,.08);border-radius:16px;padding:18px;font-size:1.08rem;font-weight:600}
+.veredito.folga{border-color:var(--cprb)}.veredito.fio{border-color:var(--folha)}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:16px 0}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:.88rem;color:var(--muted);font-weight:600}
+.botao{background:var(--papel);color:#241a08;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.botao-claro{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
+.botao:hover{filter:brightness(1.1)}
+.detalhe{font-family:var(--mono);background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:12px 16px;min-height:1.4em}
+#grafico-meses svg,#medidor-virada svg{width:100%;height:auto;background:var(--painel);border:1px solid var(--linha);border-radius:16px}
+.barra-cprb{fill:var(--cprb);cursor:pointer}.barra-folha{fill:var(--folha);cursor:pointer}
+.barra-cprb:hover,.barra-folha:hover{filter:brightness(1.2)}
+.linha-acumulado{fill:none;stroke:var(--texto);stroke-width:2.5}
+.ponto-acumulado{fill:var(--texto);cursor:pointer}
+.linha-zero{stroke:var(--muted);stroke-dasharray:5 5}
+.eixo{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.legenda-cprb{color:var(--cprb);font-weight:700}.legenda-folha{color:var(--folha);font-weight:700}
+.tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:14px;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--painel);font-size:.92rem}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+td.num{font-family:var(--mono)}
+tr.destaque td{background:rgba(232,200,114,.10);font-weight:700}
+.pilula{display:inline-block;border-radius:999px;padding:2px 10px;font-family:var(--mono);font-weight:700;font-size:.82rem;color:#171310}
+.pilula.cprb{background:var(--cprb)}.pilula.folha{background:var(--folha)}.pilula.empate{background:var(--papel)}
+.sensibilidade{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0}
+.sens-cab,.sens-rotulo{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:6px 2px;text-align:center}
+.sens-celula{border:2px solid transparent;border-radius:10px;padding:10px 4px;min-height:56px;cursor:pointer;color:#171310;font-family:var(--mono);font-size:.78rem;font-weight:700;text-align:center}
+.sens-celula.cprb-forte{background:var(--cprb)}.sens-celula.cprb-fraca{background:#86efac}
+.sens-celula.folha-fraca{background:#ffb59d}.sens-celula.folha-forte{background:var(--folha)}
+.sens-celula.empate{background:var(--papel)}
+.sens-celula.seu-cenario{border-color:#fff;outline:2px solid var(--papel);outline-offset:1px}
+.checklist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.checklist li{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.checklist li.frente-conta{border-left:5px solid var(--cprb)}
+.checklist li.frente-risco{border-left:5px solid var(--folha)}
+.checklist li.frente-prazo{border-left:5px solid var(--papel)}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
+.checklist .acao{color:var(--muted);margin:.4em 0 0 30px;font-size:.92rem}
+code{font-family:var(--mono);background:var(--painel2);padding:1px 6px;border-radius:6px}
+.rodape{color:var(--muted)}.rodape a{color:var(--papel)}
+:focus-visible{outline:3px solid var(--papel);outline-offset:2px}
+@media(max-width:720px){.sensibilidade{grid-template-columns:repeat(8,minmax(44px,1fr));overflow-x:auto}.sens-celula{font-size:.66rem;min-height:48px}}

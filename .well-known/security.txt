@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/cprb-ou-folha/security/advisories/new
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Policy: https://github.com/ManoelVictorD/cprb-ou-folha/blob/main/SECURITY.md

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cronograma-2027",
+    "rotulo": "2027, último ano da transição: optante paga 40% da alíquota sobre a receita + 15% sobre a folha",
+    "exibicao": "40% + 15%",
+    "periodo": "01/01/2027 a 31/12/2027 (art. 9º-A, III)",
+    "fonte": {
+      "nome": "Lei nº 14.973, de 16/09/2024 (Planalto) — regime de transição da CPRB",
+      "publicadoEm": "16/09/2024",
+      "verificadoEm": "15/12/2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm"
+    }
+  },
+  {
+    "id": "prazo-opcao",
+    "rotulo": "A opção se faz no pagamento da competência de janeiro — e vale para o ano inteiro, sem volta",
+    "exibicao": "até 19/02/2027",
+    "periodo": "pagamento de janeiro/2027; 20/02/2027 é sábado",
+    "fonte": {
+      "nome": "Desoneração da folha em 2027: CPRB ou folha? (Techware)",
+      "publicadoEm": "dez/2026",
+      "verificadoEm": "15/12/2026",
+      "url": "https://www.techware.com.br/blog/desoneracao-folha-2027-cprb-ou-folha/"
+    }
+  },
+  {
+    "id": "folha-integral",
+    "rotulo": "Quem não opta volta aos 20% sobre a folha (parcela substituível, art. 22, I e III, da Lei nº 8.212/1991)",
+    "exibicao": "20% da folha",
+    "periodo": "regime geral; a partir de 2028 vale para todos (art. 9º-B)",
+    "fonte": {
+      "nome": "Lei nº 14.973, de 16/09/2024 (Planalto) — regime de transição da CPRB",
+      "publicadoEm": "16/09/2024",
+      "verificadoEm": "15/12/2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm"
+    }
+  },
+  {
+    "id": "decimo-terceiro",
+    "rotulo": "13º salário fora da parcela sobre a folha do optante durante a transição — dezembro muda a conta anual",
+    "exibicao": "13º sem os 15%",
+    "periodo": "2025 a 2027 (art. 9º-A, § 1º)",
+    "fonte": {
+      "nome": "Reoneração da folha em 2027: INSS patronal e o que fazer (Solidy)",
+      "publicadoEm": "nov/2026",
+      "verificadoEm": "15/12/2026",
+      "url": "https://solidy.consulting/insights/pessoas-e-folha/reoneracao-folha-2027-inss-patronal-cprb/"
+    }
+  },
+  {
+    "id": "compromisso-75",
+    "rotulo": "Optar exige termo de manter, em média, ao menos 75% dos empregados do ano anterior",
+    "exibicao": "≥ 75% do quadro",
+    "periodo": "2025 a 2027 (art. 4º da Lei nº 14.973/2024)",
+    "fonte": {
+      "nome": "Lei nº 14.973, de 16/09/2024 (Planalto) — regime de transição da CPRB",
+      "publicadoEm": "16/09/2024",
+      "verificadoEm": "15/12/2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm"
+    }
+  }
+]
