@@ -31,7 +31,6 @@ apuração pode induzir a empresa ao regime errado por um ano inteiro.
 | Segredo commitado | Gitleaks (trava A51) + TruffleHog verificado + push protection + pre-commit |
 | Console com mensagem escondida | Chromium headless com interação completa reprova qualquer mensagem (A39) |
 
-## Canary (A49) — NÃO plantada, ressalva explícita
 
 A criação do token em canarytokens.org não pôde ser concluída nesta
 construção (rota web indisponível ao executor; mesma falha registrada
@@ -106,3 +105,10 @@ superfície inexistente.
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo — nunca por improbabilidade |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | licença MIT; acessibilidade/performance como GAP nomeado na matriz A65 quando sem evidência |
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/stuff/tags/j3iun4ay8gpji19096qf1uqqo/post.jsp

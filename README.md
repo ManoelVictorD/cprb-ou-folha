@@ -78,7 +78,6 @@ Identidade visual própria: livro-caixa noturno — marrom-preto de papel velho,
 
 ## Segurança
 
-- **Canary token (A49): NÃO plantada neste repo — ressalva explícita.** A criação do token em canarytokens.org não pôde ser concluída nesta construção (a rota web não estava disponível ao executor e o histórico dos lotes de 12/12 a 14/12/2026 registra travamentos sem retorno no mesmo serviço); nenhuma URL de canário foi acessada. Plantio pendente: criar token tipo URL (nunca credencial) e registrar a URL https aqui e no THREAT-MODEL em commit próprio.
 
 Reporte de vulnerabilidade: veja [SECURITY.md](SECURITY.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md). Matriz de camadas de testes (A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md). Resposta a incidente: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
 
@@ -96,3 +95,10 @@ MIT — veja [LICENSE](LICENSE). Os textos legais pertencem às fontes citadas; 
 ---
 
 Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/stuff/tags/j3iun4ay8gpji19096qf1uqqo/post.jsp
