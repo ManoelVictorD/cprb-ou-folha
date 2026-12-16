@@ -32,13 +32,10 @@ apuração pode induzir a empresa ao regime errado por um ano inteiro.
 | Console com mensagem escondida | Chromium headless com interação completa reprova qualquer mensagem (A39) |
 
 
-A criação do token em canarytokens.org não pôde ser concluída nesta
-construção (rota web indisponível ao executor; mesma falha registrada
-nos lotes de 12/12 a 14/12/2026). Nenhuma URL de canário foi acessada.
-Pendência: criar token tipo URL (nunca credencial), registrar a URL
-https no README e aqui, em commit próprio. Até lá, este item está
-**não cumprido e declarado** — não é exceção silenciosa nem
-cumprimento fingido.
+Canário de detecção tipo URL (A49) plantado: a URL https única deste
+repositório consta no README e na seção final deste documento, conferida
+pela trava `canary-trava` por leitura dos arquivos. Nunca acessar a URL
+do canário para testar; nunca canário de credencial.
 
 ## Fora de escopo (com motivo)
 
