@@ -1,0 +1,45 @@
+{
+  "dir": ".",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "colorScheme": "dark",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 900,
+  "esperarTexto": "Simulador: os seus números",
+  "estados": {
+    "bloquear": [
+      "src/app\\.mjs"
+    ],
+    "vazio": {
+      "acoes": [
+        {
+          "preencher": [
+            "#receita",
+            "0"
+          ]
+        },
+        {
+          "preencher": [
+            "#folha",
+            "0"
+          ]
+        }
+      ],
+      "esperarTexto": "Nenhum valor informado ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "preencher": [
+            "#aliquota",
+            "99"
+          ]
+        }
+      ],
+      "esperarTexto": "Erro de entrada"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; teto diff 4,5% cross-env registrado (fontes de sistema); axe critical/serious e console-zero reprovam"
+}

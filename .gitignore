@@ -5,3 +5,4 @@ dist/
 *.log
 reports/
 .stryker-tmp/
+qa-visual-actual/

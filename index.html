@@ -26,12 +26,12 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
+  <main id="conteudo" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status" aria-live="polite" aria-busy="true"><span class="estado-carregando-spinner" aria-hidden="true"></span><span>Carregando o livro-caixa de 2027…</span><span class="estado-carregando-barra" aria-hidden="true"></span></div>
     <section id="regras" class="secao">
       <h2>1 · As regras de 2027, com fonte</h2>
       <p class="lede">O chão de realidade do painel: cronograma da Lei nº 14.973/2024 (art. 9º-A da Lei nº 12.546/2011), prazo da opção, 13º salário e compromisso de quadro. Cada cartão carrega período e link de conferência.</p>
       <div class="kpis" id="contexto-kpis"></div>
-      <div class="tabela-wrap"><table id="tabela-cronograma">
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela do cronograma da reoneração (rolável)"><table id="tabela-cronograma">
         <thead><tr><th>Ano</th><th>CPRB (fração da alíquota)</th><th>Sobre a folha do optante</th><th>Leitura</th></tr></thead>
         <tbody></tbody></table></div>
       <p class="fonte" id="contexto-fonte"></p>
@@ -104,7 +104,7 @@
       <p class="lede">Barras: custo de cada mês nos dois regimes (<span class="legenda-cprb">verde = optante CPRB</span>, <span class="legenda-folha">coral = folha integral</span>). Linha clara: diferença acumulada no ano — acima de zero, optar está ganhando. Clique num mês para detalhar. Dezembro carrega o efeito do 13º.</p>
       <div id="grafico-meses"></div>
       <p id="grafico-detalhe" class="detalhe" aria-live="polite"></p>
-      <div class="tabela-wrap"><table id="tabela-meses">
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela mês a mês 2027 (rolável)"><table id="tabela-meses">
         <thead><tr><th>Mês/2027</th><th>Receita</th><th>Folha</th><th>CPRB: parcela receita</th><th>CPRB: parcela folha</th><th>Optante</th><th>Folha integral</th><th>Diferença</th><th>Vence</th><th>Acumulado da diferença</th></tr></thead>
         <tbody></tbody></table></div>
       <p class="nota">Diferença = folha integral − optante. Positiva: optar economiza naquele mês. Estimativa da parcela substituível (art. 22, I e III, da Lei nº 8.212/1991); RAT/FAP, terceiros, FGTS e exclusões da base da CPRB ficam fora — ver método.</p>
@@ -124,7 +124,7 @@
       <div id="mapa-sensibilidade" class="sensibilidade" role="group" aria-label="Mapa de sensibilidade folha por receita"></div>
       <p id="sensibilidade-detalhe" class="detalhe" aria-live="polite"></p>
       <h3>Cenários nomeados</h3>
-      <div class="tabela-wrap"><table id="tabela-cenarios">
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela de cenários (rolável)"><table id="tabela-cenarios">
         <thead><tr><th>Cenário</th><th>Optante no ano</th><th>Folha integral no ano</th><th>Economia de optar</th><th>Vence</th></tr></thead>
         <tbody></tbody></table></div>
       <p class="nota">Premissa declarada dos cenários de receita: a folha acompanha só parte do movimento (receita −20% → folha −5%; receita +25% → folha +5%). Ajuste os números no simulador para o seu caso.</p>

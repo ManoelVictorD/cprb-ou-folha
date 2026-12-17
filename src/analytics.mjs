@@ -31,6 +31,7 @@ export const MESES_LONGOS = [
   "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ];
 
+/** @type {{aliquotaCprbPct:number,fracaoCprbPct:number,aliquotaFolhaOptantePct:number,aliquotaFolhaIntegralPct:number,receitaMensal:number,folhaMensal:number,crescimentoReceitaPctMes:number,crescimentoFolhaPctMes:number,incluirDecimoTerceiro:boolean}} */
 export const PADRAO_2027 = Object.freeze({
   aliquotaCprbPct: 4.5, // EXEMPLO ilustrativo — o usuário troca pela dele
   fracaoCprbPct: 40,
@@ -134,6 +135,7 @@ export function custoMes({ receita, folha, folhaDecimoTerceiro = 0 }, p) {
 export function serieAnual(p, mesesManuais = null) {
   const manual = Array.isArray(mesesManuais) && mesesManuais.length === 12
     && mesesManuais.every((m) => m && finito(m.receita) && finito(m.folha));
+  /** @type {Array<ReturnType<typeof custoMes> & {indice:number,mes:string,mesLongo:string,acumuladoOptante?:number,acumuladoIntegral?:number,acumuladoDiferenca?:number}>} */
   const meses = [];
   for (let i = 0; i < 12; i += 1) {
     const receita = manual

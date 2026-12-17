@@ -13,11 +13,12 @@ import { parseCsvMeses } from "./pipeline.mjs";
 
 // Frame-buster (Pages sem header frame-ancestors).
 if (window.top !== window.self) {
-  try { window.top.location = window.self.location; }
+  try { window.top.location.href = window.self.location.href; }
   catch { document.body.textContent = "Conteúdo bloqueado em frame de terceiro."; }
 }
 
-const $ = (id) => document.getElementById(id);
+/** @param {string} id @returns {HTMLInputElement & HTMLElement} */
+const $ = (id) => /** @type {HTMLInputElement & HTMLElement} */ (document.getElementById(id));
 const el = (tag, classe, texto) => {
   const n = document.createElement(tag);
   if (classe) n.className = classe;
@@ -314,7 +315,7 @@ function renderizarChecklist() {
   atualizarProgresso();
 }
 function atualizarProgresso() {
-  const caixas = [...document.querySelectorAll("#checklist input")];
+  const caixas = /** @type {HTMLInputElement[]} */ ([...document.querySelectorAll("#checklist input")]);
   const feitas = caixas.filter((c) => c.checked).length;
   $("checklist-progresso").textContent =
     `${feitas} de ${caixas.length} itens da decisão marcados nesta sessão (nada é enviado).`;
@@ -335,9 +336,20 @@ function renderizarFontes() {
 
 function renderizarTudo(recalcularSensibilidade = true) {
   const { parametros: p, problemas } = lerParametros();
-  $("problemas").textContent = problemas.length
-    ? `Ajuste aplicado: ${problemas.join("; ")}.`
-    : "";
+  const caixaProblemas = $("problemas");
+  if (problemas.length) {
+    caixaProblemas.textContent = `Erro de entrada — ajuste aplicado: ${problemas.join("; ")}. Corrija o campo para usar o seu valor.`;
+    caixaProblemas.dataset.estado = "erro";
+    caixaProblemas.setAttribute("role", "alert");
+  } else if (p.receitaMensal === 0 && p.folhaMensal === 0) {
+    caixaProblemas.textContent = "Nenhum valor informado ainda: informe receita e folha mensais para ver a conta dos dois regimes.";
+    caixaProblemas.dataset.estado = "vazio";
+    caixaProblemas.removeAttribute("role");
+  } else {
+    caixaProblemas.textContent = "";
+    delete caixaProblemas.dataset.estado;
+    caixaProblemas.removeAttribute("role");
+  }
   const meses = serieAnual(p, mesesManuais);
   const resumo = resumoAnual(meses);
   const virada = pontoDeVirada(p);
@@ -411,7 +423,7 @@ function ligarEventos() {
   }
 
   $("importar-csv").addEventListener("change", async (e) => {
-    const arquivo = e.target.files?.[0];
+    const arquivo = /** @type {HTMLInputElement} */ (e.target).files?.[0];
     if (!arquivo) return;
     const { meses, rejeitadas, erro } = parseCsvMeses(await arquivo.text());
     if (erro || meses.length !== 12) {
@@ -443,3 +455,5 @@ renderizarChecklist();
 renderizarFontes();
 ligarEventos();
 renderizarTudo();
+document.querySelector('[data-estado="carregando"]')?.remove();
+document.getElementById("conteudo")?.removeAttribute("aria-busy");
