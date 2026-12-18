@@ -102,3 +102,12 @@ Tripwire de deteccao plantado neste repositorio (URL unica no README e no
 THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
 
 https://canarytokens.com/images/stuff/tags/j3iun4ay8gpji19096qf1uqqo/post.jsp
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run serve
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
