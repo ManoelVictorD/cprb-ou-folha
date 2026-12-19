@@ -1,9 +1,9 @@
 // Servidor estático mínimo para o console-check (A39) — sem dependência.
 // Uso: node scripts/serve.mjs [porta] — serve o diretório do projeto em
 // 127.0.0.1, com Content-Type correto e sem logar nada no console do navegador.
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { closeSync, createReadStream, fstatSync, openSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(join(new URL(".", import.meta.url).pathname, ".."));
@@ -25,19 +25,30 @@ const server = createServer((req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
     let path = normalize(join(root, decodeURIComponent(url.pathname)));
-    if (!path.startsWith(root)) {
+    if (path !== root && !path.startsWith(root + sep)) {
       res.writeHead(400);
       res.end("bad request");
       return;
     }
-    if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
-    if (!existsSync(path)) {
+    // Sem TOCTOU (js/file-system-race): abre uma vez, confere e transmite
+    // pelo descritor, nunca exists/stat pelo caminho antes de ler.
+    let fd;
+    try {
+      fd = openSync(path, "r");
+      if (fstatSync(fd).isDirectory()) {
+        closeSync(fd);
+        path = join(path, "index.html");
+        fd = openSync(path, "r");
+      }
+      if (!fstatSync(fd).isFile()) throw new Error("not a file");
+    } catch {
+      if (fd !== undefined) { try { closeSync(fd); } catch { /* já fechado */ } }
       res.writeHead(404);
       res.end("not found");
       return;
     }
     res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream" });
-    createReadStream(path).pipe(res);
+    createReadStream(path, { fd, autoClose: true }).pipe(res);
   } catch {
     res.writeHead(500);
     res.end("error");

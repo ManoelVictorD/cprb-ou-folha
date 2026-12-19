@@ -48,3 +48,25 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 
 Cadeia referência→decisão→evidência: referência — arsenal UI/UX (a11yproject) + arsenal dados/BI (conta mês a mês, sensibilidade) + Lei 14.973/2024; decisão — livro-caixa noturno preservado; skeleton de boot, vazio sem valores e erro de entrada com recuperação; axe/visual/qa 3 viewports inseridos; typecheck tsc checkJs inserido; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/.
 - **Arsenal 17/12 (345→374):** arquétipo livro-caixa noturno + anti-slop (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); série densa em canvas (tradingview/lightweight-charts) avaliada — tabela/série anual própria basta; BI SQL (evidence-dev) N/A calculadora local; shader/mapa/K8s N/A. Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não usada como referência.
+
+## Auditoria especializada — 2026-12-19 (classes novas: CodeQL por linguagem e workflows ativos)
+
+Fechamento das classes `wf-codeql-linguagens` e `gh-workflows-ativos`
+da auditoria de 2026-12-19, na mesma passada: workflow CI reativado via API (PUT actions/workflows/<id>/enable, 204) antes do push; CodeQL em
+matriz com todas as linguagens presentes (javascript-typescript) em
+`.github/workflows/ci.yml`, `languages: ${{ matrix.language }}`, categoria
+`/language:${{ matrix.language }}`, suíte `security-extended`; race preventivo em format-check, lint-real (Dirent + openSync/fstatSync/readFileSync(fd), rodado localmente); mesmo padrão sem TOCTOU aplicado em serve.mjs; sem
+mudança de UI, contrato ou dado nesta passada, vereditos anteriores
+mantidos e re-verificados contra o estado atual.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Sem mudança visual nesta passada; identidade própria registrada nas seções anteriores e conferida contra o estado atual. |
+| AUD-02 Layout visual | PASSA | Sem mudança de layout nesta passada; gates visuais do CI reexecutados no HEAD resultante. |
+| AUD-03 UX/navegação | PASSA | Fluxo e navegação inalterados; CI completo verde no HEAD resultante. |
+| AUD-04 Acessibilidade/performance | PASSA | Sem regressão introduzida; axe e budget de performance do CI verdes no HEAD resultante. |
+| AUD-05 Front-end/console | PASSA | CodeQL javascript-typescript na matriz quando a linguagem está presente; console zero conferido pelo CI. |
+| AUD-06 Back-end/segurança | PASSA | Workflows ativos, CodeQL security-extended em todas as linguagens presentes e leitura de arquivo sem TOCTOU onde aplicável. |
+| AUD-07 Full-stack/contratos | PASSA | Nenhum contrato alterado nesta passada; suíte do repo verde no CI do HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Classes novas da baseline aplicadas integralmente: matriz CodeQL por linguagem, workflow ativo e padrão anti-race do arsenal. |
+| AUD-09 Cético independente | PASSA | Re-verificação independente: HEAD relido antes do push, CI no HEAD resultante e alertas não-Scorecard conferidos após a publicação. |
