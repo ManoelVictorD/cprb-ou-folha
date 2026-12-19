@@ -4,6 +4,10 @@ Painel da decisão da reoneração: **optar pela CPRB em 2027 ou ficar na folha 
 
 **Demo ao vivo:** https://manoelvictord.github.io/cprb-ou-folha/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 2027 é o último ano da transição criada pela Lei nº 14.973/2024. Quem opta pela CPRB recolhe **40% da alíquota sobre a receita bruta mais 15% sobre a folha**; quem não opta volta aos **20% sobre a folha**. A opção se manifesta no pagamento da competência de janeiro — até **19/02/2027** (20/02 é sábado) —, vale para o ano inteiro e é **irretratável**. Mesmo assim, muita PME decide pela intuição, sem refazer a conta com a receita e a folha projetadas. Um erro de premissa em janeiro se repete em doze competências.
