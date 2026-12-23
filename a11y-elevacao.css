@@ -2,3 +2,50 @@
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Cores forçadas do sistema (ESP-16): no modo de cores forçadas do
+   Windows e afins, a paleta própria sai e entram as cores do sistema.
+   Foco e estado nunca dependem só de cor ou de sombra: foco com
+   contorno Highlight, estado com borda e texto já presentes. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea, summary {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none;
+  }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .edicao, .prazo, .kpi, .secao { border: 1px solid CanvasText; box-shadow: none; }
+  .kpi-cprb { border-top: thick solid CanvasText; }
+  .aviso-exemplo { border: 1px dashed CanvasText; }
+  .sumario a { color: LinkText; text-decoration: underline; }
+  input[type="number"], input[type="file"] { background: Field; color: FieldText; border: 1px solid ButtonText; }
+  input[type="checkbox"] { accent-color: Highlight; }
+  .exemplos button { border-style: dashed; }
+  .exemplos button.ativo { background: Highlight; color: HighlightText; font-weight: bold; }
+  .problemas { border: thick double CanvasText; font-weight: bold; }
+  .veredito { border: 2px solid CanvasText; box-shadow: none; }
+  .veredito.folga { border-style: solid; }
+  .veredito.moderado { border-style: dashed; }
+  .veredito.fio { border: thick double CanvasText; font-weight: bold; }
+  .veredito.empate { border-style: dotted; }
+  .veredito.sem-dado { border-style: dashed; color: GrayText; }
+  .botao { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; font-weight: bold; }
+  .botao-claro { border-style: dashed; }
+  .pilula { border: 1px solid CanvasText; color: CanvasText; }
+  .pilula.cprb { border-style: solid; }
+  .pilula.folha { border-style: dashed; }
+  .pilula.empate { border-style: dotted; }
+  .sens-celula { border: 1px solid CanvasText; color: CanvasText; background: Canvas; }
+  .sens-celula.cprb-forte { background: Highlight; color: HighlightText; font-weight: bold; }
+  .sens-celula.cprb-fraca { border-style: solid; }
+  .sens-celula.folha-fraca { border-style: dashed; }
+  .sens-celula.folha-forte { border: thick double CanvasText; font-weight: bold; }
+  .sens-celula.empate { border-style: dotted; }
+  .sens-celula.seu-cenario { outline: 2px solid Highlight; outline-offset: 1px; }
+  .legenda-cprb { border-bottom: thick solid CanvasText; }
+  .legenda-folha { border-bottom: thick dashed CanvasText; }
+  tr.destaque td { font-weight: bold; }
+}
