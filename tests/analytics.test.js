@@ -194,7 +194,7 @@ test("contexto real válido: fonte https e data em todo cartão", () => {
 test("formatação pt-BR de moeda e percentual", () => {
   assert.match(formatarMoeda(1234567), /1\.234\.567/);
   assert.equal(formatarPct(27), "27,0%");
-  assert.equal(formatarMoeda(NaN), "—");
+  assert.equal(formatarMoeda(NaN), "-");
 });
 
 test("receita zero: optante paga só a parcela da folha", () => {
