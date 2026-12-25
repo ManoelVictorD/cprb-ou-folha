@@ -1,7 +1,7 @@
 {
   "projeto": "cprb-ou-folha",
   "ano": 2027,
-  "natureza": "estimativa declarada — não é apuração oficial; alíquota CPRB informada pelo usuário",
+  "natureza": "estimativa declarada, não é apuração oficial; alíquota CPRB informada pelo usuário",
   "prazoOpcao": "2027-02-19",
   "parametros": {
     "aliquotaCprbPct": 4.5,

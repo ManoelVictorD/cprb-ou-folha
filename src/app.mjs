@@ -55,7 +55,7 @@ function lerParametros() {
 function preencherContexto() {
   const dias = diasAtePrazo();
   $("prazo-chip").textContent = dias > 0
-    ? `Prazo da opção: pagamento de janeiro/2027 até 19/02/2027 — faltam ${formatarNumero(dias)} dias. Depois, a escolha vale para o ano inteiro.`
+    ? `Prazo da opção: pagamento de janeiro/2027 até 19/02/2027, faltam ${formatarNumero(dias)} dias. Depois, a escolha vale para o ano inteiro.`
     : "Prazo da opção de 2027: 19/02/2027 (pagamento da competência de janeiro). Confira o calendário oficial vigente.";
   $("aviso-origem").textContent = mesesManuais
     ? "Meses IMPORTADOS por você nesta sessão (CSV local) substituem a base + crescimento. Alíquota e percentuais continuam os dos controles. Nada saiu do navegador."
@@ -76,20 +76,20 @@ function preencherContexto() {
   corpo.replaceChildren();
   const leituras = {
     2025: "transição começa", 2026: "ano atual da transição",
-    2027: "último ano com escolha — este painel", 2028: "CPRB acaba: 20% para todos",
+    2027: "último ano com escolha, este painel", 2028: "CPRB acaba: 20% para todos",
   };
   for (const linha of CRONOGRAMA) {
     const tr = el("tr", linha.ano === 2027 ? "destaque" : null);
     tr.append(
       el("td", "num", String(linha.ano)),
-      el("td", "num", linha.fracaoCprbPct === 0 ? "—" : `${linha.fracaoCprbPct}% da alíquota`),
+      el("td", "num", linha.fracaoCprbPct === 0 ? "-" : `${linha.fracaoCprbPct}% da alíquota`),
       el("td", "num", `${linha.folhaOptantePct}%`),
       el("td", null, leituras[linha.ano]),
     );
     corpo.append(tr);
   }
   $("contexto-fonte").textContent =
-    "Cronograma: Lei nº 14.973/2024, art. 9º-A da Lei nº 12.546/2011. Prazo de 19/02/2027: pagamento da competência de janeiro (20/02/2027 é sábado). Conferido em 15/12/2026 — regra tributária muda: confirme com o contador antes de optar.";
+    "Cronograma: Lei nº 14.973/2024, art. 9º-A da Lei nº 12.546/2011. Prazo de 19/02/2027: pagamento da competência de janeiro (20/02/2027 é sábado). Conferido em 15/12/2026, regra tributária muda: confirme com o contador antes de optar.";
 }
 
 function detalheMes(m) {
@@ -225,13 +225,13 @@ function renderizarVirada(p, resumo, virada) {
     ["Virada do mês típico (folha/receita)", formatarPct(alvoMes),
       virada.multiplicadorMes ? `= ${formatarNumero(virada.multiplicadorMes, 1)} × sua alíquota de ${formatarPct(p.aliquotaCprbPct)}` : "sem virada com estes percentuais"],
     ["Virada do ano com 13º (folha/receita)", formatarPct(alvoAno),
-      virada.multiplicadorAnoComDecimo ? `= ${formatarNumero(virada.multiplicadorAnoComDecimo, 1)} × sua alíquota — dezembro só pesa na folha integral` : "sem virada com estes percentuais"],
+      virada.multiplicadorAnoComDecimo ? `= ${formatarNumero(virada.multiplicadorAnoComDecimo, 1)} × sua alíquota, dezembro só pesa na folha integral` : "sem virada com estes percentuais"],
     ["Receita mensal de equilíbrio (na sua folha)", formatarMoeda(virada.receitaDeEquilibrioMensal),
       "acima dela, a parcela sobre a receita encarece a CPRB até empatar"],
     ["Folha mensal de equilíbrio (na sua receita)", formatarMoeda(virada.folhaDeEquilibrioMensal),
       "acima dela, optar passa a economizar no mês típico"],
     ["Alíquota efetiva sobre a receita em 2027", formatarPct(virada.aliquotaEfetivaReceitaPct, 2),
-      `${formatarPct(p.fracaoCprbPct, 0)} de ${formatarPct(p.aliquotaCprbPct)} — é o que incide sobre cada R$ de receita`],
+      `${formatarPct(p.fracaoCprbPct, 0)} de ${formatarPct(p.aliquotaCprbPct)}, é o que incide sobre cada R$ de receita`],
   ];
   for (const [rotulo, valor, detalhe] of itens) {
     const card = el("article", "kpi");
@@ -241,7 +241,7 @@ function renderizarVirada(p, resumo, virada) {
   $("virada-formula").textContent =
     `Conta da virada do mês: ${formatarPct(p.fracaoCprbPct, 0)} × ${formatarPct(p.aliquotaCprbPct)} × receita + ${formatarPct(p.aliquotaFolhaOptantePct, 0)} × folha = ${formatarPct(p.aliquotaFolhaIntegralPct, 0)} × folha`
     + `  ⇒  folha/receita = ${formatarPct(p.fracaoCprbPct, 0)} × ${formatarPct(p.aliquotaCprbPct)} ÷ (${formatarPct(p.aliquotaFolhaIntegralPct, 0)} − ${formatarPct(p.aliquotaFolhaOptantePct, 0)}) = ${formatarPct(alvoMes)}.`
-    + " No ano com 13º entram 13 folhas do lado integral e 12 do optante — por isso a virada anual é menor.";
+    + " No ano com 13º entram 13 folhas do lado integral e 12 do optante, por isso a virada anual é menor.";
 }
 
 function renderizarSensibilidade(p) {
@@ -329,7 +329,7 @@ function renderizarFontes() {
     const p = el("p");
     const a = el("a", null, fonte.nome);
     a.href = fonte.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-    p.append(a, document.createTextNode(` — publicado ${fonte.publicadoEm}, conferido em ${fonte.verificadoEm}.`));
+    p.append(a, document.createTextNode(`, publicado ${fonte.publicadoEm}, conferido em ${fonte.verificadoEm}.`));
     wrap.append(p);
   }
 }
@@ -338,7 +338,7 @@ function renderizarTudo(recalcularSensibilidade = true) {
   const { parametros: p, problemas } = lerParametros();
   const caixaProblemas = $("problemas");
   if (problemas.length) {
-    caixaProblemas.textContent = `Erro de entrada — ajuste aplicado: ${problemas.join("; ")}. Corrija o campo para usar o seu valor.`;
+    caixaProblemas.textContent = `Erro de entrada, ajuste aplicado: ${problemas.join("; ")}. Corrija o campo para usar o seu valor.`;
     caixaProblemas.dataset.estado = "erro";
     caixaProblemas.setAttribute("role", "alert");
   } else if (p.receitaMensal === 0 && p.folhaMensal === 0) {
@@ -413,7 +413,7 @@ function ligarEventos() {
   for (const aliquota of ALIQUOTAS_EXEMPLO) {
     const botao = el("button", aliquota === 4.5 ? "ativo" : null, `${formatarNumero(aliquota, 1)}%`);
     botao.type = "button";
-    botao.title = "Exemplo ilustrativo — confirme a alíquota do seu enquadramento";
+    botao.title = "Exemplo ilustrativo, confirme a alíquota do seu enquadramento";
     botao.addEventListener("click", () => {
       $("aliquota").value = String(aliquota);
       exemplos.querySelectorAll("button").forEach((b) => b.classList.toggle("ativo", b === botao));

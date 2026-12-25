@@ -17,7 +17,7 @@
 // 8º-A da Lei nº 12.546/2011); o usuário informa a dele.
 
 export const FONTE_LEI = {
-  nome: "Lei nº 14.973, de 16/09/2024 (Planalto) — regime de transição da CPRB",
+  nome: "Lei nº 14.973, de 16/09/2024 (Planalto), regime de transição da CPRB",
   publicadoEm: "16/09/2024",
   verificadoEm: "15/12/2026",
   url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm",
@@ -45,7 +45,7 @@ export const CONTEXTO_REAL = [
   },
   {
     id: "prazo-opcao",
-    rotulo: "A opção se faz no pagamento da competência de janeiro — e vale para o ano inteiro, sem volta",
+    rotulo: "A opção se faz no pagamento da competência de janeiro, e vale para o ano inteiro, sem volta",
     exibicao: "até 19/02/2027",
     periodo: "pagamento de janeiro/2027; 20/02/2027 é sábado",
     fonte: FONTE_ANALISE_2027,
@@ -59,7 +59,7 @@ export const CONTEXTO_REAL = [
   },
   {
     id: "decimo-terceiro",
-    rotulo: "13º salário fora da parcela sobre a folha do optante durante a transição — dezembro muda a conta anual",
+    rotulo: "13º salário fora da parcela sobre a folha do optante durante a transição, dezembro muda a conta anual",
     exibicao: "13º sem os 15%",
     periodo: "2025 a 2027 (art. 9º-A, § 1º)",
     fonte: FONTE_REONERACAO,
@@ -87,14 +87,14 @@ export const CRONOGRAMA = [
 export const ALIQUOTAS_EXEMPLO = [1, 1.5, 2, 2.5, 3, 4.5];
 
 export const ROTULO_EXEMPLO =
-  "Números de EXEMPLO para a conta aparecer (receita, folha e alíquota ilustrativos). Troque pelos seus: a alíquota CPRB é a do enquadramento da sua empresa — este painel não inventa alíquota setorial oficial. Estimativa da parcela substituível; não substitui a apuração do contador.";
+  "Números de EXEMPLO para a conta aparecer (receita, folha e alíquota ilustrativos). Troque pelos seus: a alíquota CPRB é a do enquadramento da sua empresa, este painel não inventa alíquota setorial oficial. Estimativa da parcela substituível; não substitui a apuração do contador.";
 
 export const CHECKLIST_DECISAO = [
   {
     id: "aliquota",
     frente: "conta",
     titulo: "Confirmar a alíquota CPRB do enquadramento",
-    acao: "Arts. 7º-A e 8º-A da Lei nº 12.546/2011, pela atividade preponderante. Atividade concomitante muda a base — validar com o contador.",
+    acao: "Arts. 7º-A e 8º-A da Lei nº 12.546/2011, pela atividade preponderante. Atividade concomitante muda a base, validar com o contador.",
   },
   {
     id: "receita-folha",

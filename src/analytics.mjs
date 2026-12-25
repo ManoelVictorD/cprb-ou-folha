@@ -49,26 +49,26 @@ const finito = (v) => typeof v === "number" && Number.isFinite(v);
 export const arred2 = (v) => Math.round(v * 100) / 100;
 
 export function formatarMoeda(v) {
-  if (!finito(v)) return "—";
+  if (!finito(v)) return "-";
   return new Intl.NumberFormat("pt-BR", {
     style: "currency", currency: "BRL", maximumFractionDigits: 0,
   }).format(v);
 }
 export function formatarMoedaCentavos(v) {
-  if (!finito(v)) return "—";
+  if (!finito(v)) return "-";
   return new Intl.NumberFormat("pt-BR", {
     style: "currency", currency: "BRL",
     minimumFractionDigits: 2, maximumFractionDigits: 2,
   }).format(v);
 }
 export function formatarPct(v, casas = 1) {
-  if (!finito(v)) return "—";
+  if (!finito(v)) return "-";
   return `${new Intl.NumberFormat("pt-BR", {
     minimumFractionDigits: casas, maximumFractionDigits: casas,
   }).format(v)}%`;
 }
 export function formatarNumero(v, casas = 0) {
-  if (!finito(v)) return "—";
+  if (!finito(v)) return "-";
   return new Intl.NumberFormat("pt-BR", {
     minimumFractionDigits: casas, maximumFractionDigits: casas,
   }).format(v);
@@ -94,7 +94,7 @@ export function validarParametros(entrada = {}) {
     if (entrada[campo] === undefined) continue;
     const v = entrada[campo];
     if (!finito(v) || v < min || v > max) {
-      problemas.push(`${rotulo} fora da faixa ${min}–${max}; usado o padrão ${p[campo]}`);
+      problemas.push(`${rotulo} fora da faixa ${min} a ${max}; usado o padrão ${p[campo]}`);
     } else {
       p[campo] = v;
     }
@@ -328,7 +328,7 @@ export function gerarJson(meses, p, resumo, virada) {
   return JSON.stringify({
     projeto: "cprb-ou-folha",
     ano: 2027,
-    natureza: "estimativa declarada — não é apuração oficial; alíquota CPRB informada pelo usuário",
+    natureza: "estimativa declarada, não é apuração oficial; alíquota CPRB informada pelo usuário",
     prazoOpcao: PRAZO_OPCAO_2027,
     parametros: p,
     pontoDeVirada: virada,

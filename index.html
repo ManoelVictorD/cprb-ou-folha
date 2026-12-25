@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CPRB ou Folha em 2027 — a conta da reoneração mês a mês, antes da opção irretratável</title>
+  <title>CPRB ou Folha em 2027: a conta da reoneração mês a mês, antes da opção irretratável</title>
   <meta name="description" content="Painel que simula os dois regimes de 2027 mês a mês: optar pela CPRB (40% da alíquota sobre a receita + 15% sobre a folha) ou ficar na folha integral (20%), com ponto de virada, sensibilidade folha × receita, cenários e o prazo de 19/02/2027. Alíquota, receita e folha editáveis; estimativa declarada com fonte e data.">
   <!-- CSP via meta (Pages sem header). Sem frame-ancestors: só vale por
        header e geraria mensagem no console (A39); frame-buster no app. -->
@@ -27,7 +27,7 @@
     <div class="hero-interno">
       <p class="edicao">Livro-caixa da decisão · reoneração da folha · ano de 2027 · fonte e data em cada regra</p>
       <h1>CPRB <span class="titulo-ou">ou</span> Folha<span class="titulo-ano"> 2027</span></h1>
-      <p class="subtitulo">Em 2027, quem opta pela CPRB paga <strong>40% da alíquota sobre a receita mais 15% sobre a folha</strong>; quem não opta, <strong>20% sobre a folha</strong>. A escolha se faz no pagamento de janeiro, <strong>vale para o ano inteiro e não tem volta</strong> — e muita PME decide sem refazer a conta. Aqui a conta aparece <strong>mês a mês</strong>, com o ponto de virada e a margem de segurança.</p>
+      <p class="subtitulo">Em 2027, quem opta pela CPRB paga <strong>40% da alíquota sobre a receita mais 15% sobre a folha</strong>; quem não opta, <strong>20% sobre a folha</strong>. A escolha se faz no pagamento de janeiro, <strong>vale para o ano inteiro e não tem volta</strong>, e muita PME decide sem refazer a conta. Aqui a conta aparece <strong>mês a mês</strong>, com o ponto de virada e a margem de segurança.</p>
       <p class="prazo" id="prazo-chip" role="note"></p>
       <p class="aviso-exemplo" id="aviso-origem" role="note"></p>
       <nav class="sumario" aria-label="Sumário">
@@ -48,7 +48,7 @@
 
     <section id="simulador" class="secao">
       <h2>2 · Simulador: os seus números</h2>
-      <p class="lede">Informe receita e folha mensais projetadas para 2027 e a <strong>alíquota CPRB do enquadramento da sua empresa</strong> (arts. 7º-A e 8º-A da Lei nº 12.546/2011 — este painel não inventa alíquota setorial). Os percentuais da transição também são editáveis: se a lei mudar, ajuste aqui. Tudo recalcula na hora, só no seu navegador.</p>
+      <p class="lede">Informe receita e folha mensais projetadas para 2027 e a <strong>alíquota CPRB do enquadramento da sua empresa</strong> (arts. 7º-A e 8º-A da Lei nº 12.546/2011, este painel não inventa alíquota setorial). Os percentuais da transição também são editáveis: se a lei mudar, ajuste aqui. Tudo recalcula na hora, só no seu navegador.</p>
       <div class="painel-controles">
         <div class="controle controle-destaque">
           <label for="receita">Receita bruta mensal projetada (R$)</label>
@@ -93,10 +93,10 @@
       </div>
       <p id="problemas" class="problemas" aria-live="polite"></p>
       <div class="kpis">
-        <article class="kpi kpi-cprb"><p class="kpi-valor" id="kpi-optante">—</p><p class="kpi-rotulo">custo do ano optando pela CPRB</p><p class="fonte" id="kpi-optante-detalhe"></p></article>
-        <article class="kpi kpi-folha"><p class="kpi-valor" id="kpi-integral">—</p><p class="kpi-rotulo">custo do ano na folha integral</p><p class="fonte" id="kpi-integral-detalhe"></p></article>
-        <article class="kpi kpi-economia"><p class="kpi-valor" id="kpi-economia">—</p><p class="kpi-rotulo" id="kpi-economia-rotulo">economia de optar</p><p class="fonte" id="kpi-economia-detalhe"></p></article>
-        <article class="kpi"><p class="kpi-valor" id="kpi-razao">—</p><p class="kpi-rotulo">folha sobre receita no ano</p><p class="fonte" id="kpi-razao-detalhe"></p></article>
+        <article class="kpi kpi-cprb"><p class="kpi-valor" id="kpi-optante">-</p><p class="kpi-rotulo">custo do ano optando pela CPRB</p><p class="fonte" id="kpi-optante-detalhe"></p></article>
+        <article class="kpi kpi-folha"><p class="kpi-valor" id="kpi-integral">-</p><p class="kpi-rotulo">custo do ano na folha integral</p><p class="fonte" id="kpi-integral-detalhe"></p></article>
+        <article class="kpi kpi-economia"><p class="kpi-valor" id="kpi-economia">-</p><p class="kpi-rotulo" id="kpi-economia-rotulo">economia de optar</p><p class="fonte" id="kpi-economia-detalhe"></p></article>
+        <article class="kpi"><p class="kpi-valor" id="kpi-razao">-</p><p class="kpi-rotulo">folha sobre receita no ano</p><p class="fonte" id="kpi-razao-detalhe"></p></article>
       </div>
       <p class="veredito" id="veredito" aria-live="polite"></p>
       <div class="filtros">
@@ -110,18 +110,18 @@
 
     <section id="mes-a-mes" class="secao">
       <h2>3 · Mês a mês em 2027</h2>
-      <p class="lede">Barras: custo de cada mês nos dois regimes (<span class="legenda-cprb">verde = optante CPRB</span>, <span class="legenda-folha">coral = folha integral</span>). Linha clara: diferença acumulada no ano — acima de zero, optar está ganhando. Clique num mês para detalhar. Dezembro carrega o efeito do 13º.</p>
+      <p class="lede">Barras: custo de cada mês nos dois regimes (<span class="legenda-cprb">verde = optante CPRB</span>, <span class="legenda-folha">coral = folha integral</span>). Linha clara: diferença acumulada no ano, acima de zero, optar está ganhando. Clique num mês para detalhar. Dezembro carrega o efeito do 13º.</p>
       <div id="grafico-meses"></div>
       <p id="grafico-detalhe" class="detalhe" aria-live="polite"></p>
       <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela mês a mês 2027 (rolável)"><table id="tabela-meses">
         <thead><tr><th>Mês/2027</th><th>Receita</th><th>Folha</th><th>CPRB: parcela receita</th><th>CPRB: parcela folha</th><th>Optante</th><th>Folha integral</th><th>Diferença</th><th>Vence</th><th>Acumulado da diferença</th></tr></thead>
         <tbody></tbody></table></div>
-      <p class="nota">Diferença = folha integral − optante. Positiva: optar economiza naquele mês. Estimativa da parcela substituível (art. 22, I e III, da Lei nº 8.212/1991); RAT/FAP, terceiros, FGTS e exclusões da base da CPRB ficam fora — ver método.</p>
+      <p class="nota">Diferença = folha integral − optante. Positiva: optar economiza naquele mês. Estimativa da parcela substituível (art. 22, I e III, da Lei nº 8.212/1991); RAT/FAP, terceiros, FGTS e exclusões da base da CPRB ficam fora, ver método.</p>
     </section>
 
     <section id="virada" class="secao">
       <h2>4 · O ponto de virada</h2>
-      <p class="lede">A decisão inteira cabe numa razão: <strong>folha ÷ receita</strong>. Acima da virada, a CPRB vence; abaixo, a folha integral vence. Com os percentuais de 2027, a virada do mês típico é <strong>8 × a sua alíquota</strong> — e a do ano com 13º é <strong>6 × a alíquota</strong>, porque dezembro pesa só num dos lados.</p>
+      <p class="lede">A decisão inteira cabe numa razão: <strong>folha ÷ receita</strong>. Acima da virada, a CPRB vence; abaixo, a folha integral vence. Com os percentuais de 2027, a virada do mês típico é <strong>8 × a sua alíquota</strong>, e a do ano com 13º é <strong>6 × a alíquota</strong>, porque dezembro pesa só num dos lados.</p>
       <div id="medidor-virada"></div>
       <div class="kpis" id="virada-kpis"></div>
       <p class="detalhe" id="virada-formula"></p>
@@ -129,7 +129,7 @@
 
     <section id="sensibilidade" class="secao">
       <h2>5 · Sensibilidade: e se o ano não for o projetado?</h2>
-      <p class="lede">Mapa folha × receita: cada célula é a economia anual de optar (verde) ou de ficar na folha (coral), variando a base informada. A célula marcada é o seu cenário. Decisão irretratável pede distância da fronteira — se o seu ponto está colado nela, qualquer desvio vira o jogo.</p>
+      <p class="lede">Mapa folha × receita: cada célula é a economia anual de optar (verde) ou de ficar na folha (coral), variando a base informada. A célula marcada é o seu cenário. Decisão irretratável pede distância da fronteira, se o seu ponto está colado nela, qualquer desvio vira o jogo.</p>
       <div id="mapa-sensibilidade" class="sensibilidade" role="group" aria-label="Mapa de sensibilidade folha por receita"></div>
       <p id="sensibilidade-detalhe" class="detalhe" aria-live="polite"></p>
       <h3>Cenários nomeados</h3>
@@ -152,14 +152,14 @@
       <h3>A conta, sem maquiagem</h3>
       <p><strong>Optante CPRB 2027</strong> = fração 2027 (40%) × sua alíquota × receita bruta do mês + 15% × folha do mês. <strong>Folha integral</strong> = 20% × folha do mês (em dezembro, + 20% sobre a folha do 13º, quando o 13º está ligado; o optante não paga os 15% sobre o 13º na transição). <strong>Virada do mês:</strong> folha/receita = 40% × alíquota ÷ (20% − 15%) = 8 × alíquota. <strong>Virada do ano com 13º:</strong> 6 × alíquota.</p>
       <h3>O que fica fora (e por quê)</h3>
-      <p>Este painel compara <strong>só a parcela substituível</strong> (contribuição patronal dos incisos I e III do art. 22 da Lei nº 8.212/1991). Ficam fora, iguais ou específicos de cada empresa: RAT/FAP, contribuições a terceiros (Sistema S), FGTS, pró-labore e autônomos, atividades concomitantes com rateio, exclusões da receita bruta da CPRB (vendas canceladas, descontos incondicionais, exportações) e o regime da construção civil por obra. Se algum desses itens pesa na sua empresa, a decisão final é com o contador — leve a exportação CSV/JSON desta simulação.</p>
+      <p>Este painel compara <strong>só a parcela substituível</strong> (contribuição patronal dos incisos I e III do art. 22 da Lei nº 8.212/1991). Ficam fora, iguais ou específicos de cada empresa: RAT/FAP, contribuições a terceiros (Sistema S), FGTS, pró-labore e autônomos, atividades concomitantes com rateio, exclusões da receita bruta da CPRB (vendas canceladas, descontos incondicionais, exportações) e o regime da construção civil por obra. Se algum desses itens pesa na sua empresa, a decisão final é com o contador, leve a exportação CSV/JSON desta simulação.</p>
       <h3>Usar os seus 12 meses</h3>
       <p>Importe um CSV <code>mes;receita;folha</code> com os 12 meses projetados (valores em R$, aceita <code>500.000,50</code>). Leitura <strong>local, no navegador</strong>: nada sai da página. Linhas inválidas são rejeitadas e contadas; mês faltando recusa a importação inteira, porque a decisão é anual. <code>scripts/ingest.mjs</code> valida fora do navegador e <code>data/</code> traz o exemplo exportado.</p>
     </section>
   </main>
   <footer class="rodape">
-    <p><strong>CPRB ou Folha 2027</strong> — painel público, código aberto (MIT), custo zero, sem coleta de dados: esta página não envia nada para servidor nenhum. Estimativa declarada; não substitui a apuração do contador.</p>
-    <p>Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.</p>
+    <p><strong>CPRB ou Folha 2027</strong>, painel público, código aberto (MIT), custo zero, sem coleta de dados: esta página não envia nada para servidor nenhum. Estimativa declarada; não substitui a apuração do contador.</p>
+    <p>Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar, projeto de portfólio de Manoel Victor Duarte.</p>
     <p><a href="https://github.com/ManoelVictorD/cprb-ou-folha">Código-fonte e dados no GitHub</a> · <a href="data/exemplo-meses.csv">CSV do exemplo mês a mês</a></p>
   </footer>
   <script type="module" src="src/app.mjs"></script>

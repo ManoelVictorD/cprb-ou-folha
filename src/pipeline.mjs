@@ -61,9 +61,9 @@ export function parseCsvMeses(texto) {
     const indice = parseMes(mesT);
     if (indice === null) return rejeita(`mês inválido: ${mesT}`);
     const receita = parseValorBr(receitaT);
-    if (receita === null || receita < 0 || receita > 1e12) return rejeita("receita fora da faixa 0–1e12");
+    if (receita === null || receita < 0 || receita > 1e12) return rejeita("receita fora da faixa 0 a 1e12");
     const folha = parseValorBr(folhaT);
-    if (folha === null || folha < 0 || folha > 1e12) return rejeita("folha fora da faixa 0–1e12");
+    if (folha === null || folha < 0 || folha > 1e12) return rejeita("folha fora da faixa 0 a 1e12");
     if (porMes.has(indice)) return rejeita(`mês duplicado: ${MESES[indice]}`);
     porMes.set(indice, { receita, folha });
     return undefined;
@@ -73,7 +73,7 @@ export function parseCsvMeses(texto) {
     return {
       meses: [],
       rejeitadas,
-      erro: `faltam meses: ${faltam.join(", ")} (a decisão é anual — precisa dos 12)`,
+      erro: `faltam meses: ${faltam.join(", ")} (a decisão é anual, precisa dos 12)`,
     };
   }
   const meses = MESES.map((_, i) => porMes.get(i));
