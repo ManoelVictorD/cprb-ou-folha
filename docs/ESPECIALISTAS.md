@@ -47,7 +47,10 @@ com node --test.
 
 Vereditos: ESP-08 N/A, painel web estático, sem desktop Electron,
 apesar do molde em docs/DESKTOP.md. ESP-09 N/A, sem firmware nem
-dispositivo. ESP-10 PASSA, consequência em docs/SLO.md. ESP-11 N/A,
-página estática no Pages, sem servidor próprio. ESP-12 PASSA,
+dispositivo. ESP-10 PASSA, consequência em docs/SLO.md. ESP-11 PASSA, scripts/serve.mjs serve a página em 127.0.0.1 sem
+emitir cabeçalho CORS: tests/cors-esp11.test.js sobe o servidor e
+confere origem estranha, nula e parecida sem reflexo em
+Access-Control-Allow-Origin e sem credencial, também no preflight
+OPTIONS. ESP-12 PASSA,
 decisão acima. ESP-13 PASSA, registro no PRIVACY.md. ESP-14 PASSA,
 teste de transição do vencedor da decisão.
