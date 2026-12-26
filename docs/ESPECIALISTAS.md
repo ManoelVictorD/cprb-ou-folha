@@ -31,3 +31,23 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 | ESP-19 Release/supply chain | PASSA | método supply chain (pinning exato, lockfile, SBOM/Scorecard), critério deps novas justificadas e fixadas → CI |
 | ESP-20 Observabilidade/incidente | PASSA | método SRE observabilidade (uptime, console-zero, runbook), critério workflows ativos → repo |
 | ESP-21 Dados/ML/IA | N/A — sem modelo ML/IA executando neste repo (superfície inexistente) | — |
+
+## Passada ESP-08 a ESP-14 de 2026-12-26 (baseline A179)
+
+Revisão por tipo de mudança (ESP-12, SSDF PW.7): alíquota, cronograma
+ou fórmula pede leitura humana contra a fonte datada e teste em
+node:test com conta conferida; interface pede design-lint e
+conferência visual; dependência pede auditoria. Automatizado no CI:
+lint próprio, cobertura com piso medido, Semgrep, CodeQL, gitleaks,
+Trivy, scorecard, ZAP e orçamento de performance. Triagem desta
+passada: orçamento sem consequência, corrigido; registro do art. 37
+genérico, substituído pelo registro de ausência com o fluxo local
+conferido; faltava teste de transição do veredito, criado e rodado
+com node --test.
+
+Vereditos: ESP-08 N/A, painel web estático, sem desktop Electron,
+apesar do molde em docs/DESKTOP.md. ESP-09 N/A, sem firmware nem
+dispositivo. ESP-10 PASSA, consequência em docs/SLO.md. ESP-11 N/A,
+página estática no Pages, sem servidor próprio. ESP-12 PASSA,
+decisão acima. ESP-13 PASSA, registro no PRIVACY.md. ESP-14 PASSA,
+teste de transição do vencedor da decisão.
