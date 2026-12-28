@@ -98,7 +98,7 @@ MIT — veja [LICENSE](LICENSE). Os textos legais pertencem às fontes citadas; 
 
 ---
 
-Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.
+Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity aplicados à conta da CPRB contra a folha em 2027, projeto de portfólio de Manoel Victor Duarte.
 
 ## Canary token (A49)
 

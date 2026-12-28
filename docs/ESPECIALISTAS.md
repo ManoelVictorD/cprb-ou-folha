@@ -54,3 +54,4 @@ Access-Control-Allow-Origin e sem credencial, também no preflight
 OPTIONS. ESP-12 PASSA,
 decisão acima. ESP-13 PASSA, registro no PRIVACY.md. ESP-14 PASSA,
 teste de transição do vencedor da decisão.
+- Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página e do README, trocado por texto do domínio da conta CPRB contra folha; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
